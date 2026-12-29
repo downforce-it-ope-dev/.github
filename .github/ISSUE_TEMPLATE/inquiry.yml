@@ -1,0 +1,55 @@
+name: "문의·지원 요청"
+description: "데이터·로직 확인, 사용 방법 문의, PC·프로그램 지원 요청을 등록합니다."
+title: "[시스템명] "
+type: Task
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        제목의 시스템명을 실제 시스템 이름으로 바꿔 주세요.
+        오류로 확인되면 Type을 Bug로, 개발이 필요하면 Feature로 변경합니다.
+        비밀번호, 인증키, 고객 개인정보는 작성하지 마세요.
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: "문의 분류"
+      options:
+        - "데이터 확인"
+        - "기능·로직 확인"
+        - "사용 방법"
+        - "PC·장비·프로그램 지원"
+        - "기타"
+    validations:
+      required: true
+
+  - type: input
+    id: requester
+    attributes:
+      label: "요청 부서 및 요청자"
+    validations:
+      required: true
+
+  - type: input
+    id: target
+    attributes:
+      label: "대상"
+      description: "관련 화면, 데이터, 장비 또는 프로그램을 작성합니다."
+    validations:
+      required: false
+
+  - type: textarea
+    id: question
+    attributes:
+      label: "문의·요청 내용"
+    validations:
+      required: true
+
+  - type: textarea
+    id: result
+    attributes:
+      label: "확인 결과 및 조치"
+      description: "이미 확인한 내용이 있으면 원인과 안내 내용을 작성합니다. 이후 경과는 댓글로 남깁니다."
+    validations:
+      required: false
